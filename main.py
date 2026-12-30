@@ -938,8 +938,8 @@ def _apply_patient_history_template(
             date_matches[0].start():date_matches[-1].end()
         ].strip()
     template = re.sub(
-        r"(?m)^Sessões realizadas em:[^\n]*",
-        f"Sessões realizadas em: {session_dates}",
+        r"(?m)^(Sess(?:ões|ão\(ões\)) realizada(?:s|\(s\)) em:)[^\r\n]*",
+        lambda match: f"{match.group(1)} {session_dates}",
         template,
     )
     return template

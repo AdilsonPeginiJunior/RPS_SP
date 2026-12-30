@@ -186,7 +186,7 @@ class ReceiptImportTests(unittest.TestCase):
         self.assertIn("Prestação de serviços de psicoterapia", df.loc[0, "Service Description"])
         self.assertIn("Fulano de Tal", df.loc[0, "Service Description"])
         self.assertIn("02/09/2026", df.loc[0, "Service Description"])
-        self.assertIn("Sessões realizadas em: 02/09/2026", df.loc[0, "Service Description"])
+        self.assertIn("Sessão(ões) realizada(s) em: 02/09/2026", df.loc[0, "Service Description"])
         self.assertIn("CPF Paciente: 999.888.777-66", df.loc[0, "Service Description"])
 
     def test_extract_receipts_returns_rps_columns(self):

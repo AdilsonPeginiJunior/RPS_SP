@@ -45,7 +45,7 @@ def parse_rps_txt(text: str) -> list[dict]:
 
         patient = re.search(r"(?:da|do) paciente (.+?)\n", description)
         patient_cpf = re.search(r"CPF Paciente: (\S+)", description)
-        sessions = re.search(r"Sessões realizadas em: (.+)", description)
+        sessions = re.search(r"Sess(?:ões|ão\(ões\)) realizada(?:s|\(s\)) em: (.+)", description)
         session_dates = re.findall(r"\d{2}/\d{2}/\d{4}", sessions.group(1)) if sessions else []
 
         name = line[107:182].strip()
